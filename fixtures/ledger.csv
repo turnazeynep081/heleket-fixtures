@@ -1,0 +1,3 @@
+ts,order_id,invoice_uuid,event_id,action,txid,merchant_amount,currency,note
+2024-10-19T14:11:52Z,ORD-2410-0642,ce1d1187-7ca2-47ee-8f70-bace4bc6cbee,whe-2410-0642-c3,deliver,31895f829f14b0bc17e261e630e029a5f47f0a4581eabd398f2aa9213f1c0975,23.28,USDT,delivered by webhook
+2024-12-21T10:05:44Z,ORD-2412-1930,a188781b-d7cd-4960-8206-6d7919803c10,whe-2412-1930-c3,deliver,f1212a8a9c62f160234db2c0d2bc9a04db7a978e08790af6001f6643d4d28f91,72.75,USDT,delivered by webhook

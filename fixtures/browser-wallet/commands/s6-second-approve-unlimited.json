@@ -2,7 +2,7 @@
   "command_uuid": "10000000-0000-4000-8000-000000000006",
   "delivery_generation": 2,
   "claim_token": "fixture-claim-s6-second-approve-unlimited",
-  "expires_at": "2026-12-14T22:13:12Z",
+  "expires_at": "{{now+120}}",
   "request_type": "transaction",
   "ecosystem": "tron",
   "chain_label": "tron:0x2b6653dc",
@@ -10,8 +10,8 @@
   "params": {
     "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
     "transaction": {
-      "txID": "9a7bf164b476c7379ee8699b48700f260f0091d43ae68137d01a3d171702ca4f",
-      "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff70d1b8f0b4a73478d195ccb6a734",
+      "txID": "d1c414e62a4bd2b75d178957bdc3d8b8afc382a4c1a5d77471bb9085090c71db",
+      "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff70fde69eb5a73478fdc3fab6a734",
       "raw_data": {
         "contract": [
           {
@@ -29,9 +29,9 @@
         "ref_block_bytes": "26fa",
         "ref_block_hash": "2b6653dc5f71bc9e",
         "ref_block_num": 9972,
-        "expiration": 1797289872081,
+        "expiration": "{{now_ms+3600000}}",
         "fee_limit": 300000000,
-        "timestamp": 1797286272081
+        "timestamp": "{{now_ms}}"
       }
     }
   }

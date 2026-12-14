@@ -1,0 +1,7 @@
+{
+  "connection_uuid": "{{connection_uuid}}",
+  "status": "connected",
+  "ecosystem": "tron",
+  "chain_label": "tron:0x2b6653dc",
+  "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR"
+}

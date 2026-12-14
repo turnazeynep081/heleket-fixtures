@@ -1,0 +1,9 @@
+{
+  "contract_version": "browser-wallet-transport/v1",
+  "connect_attempt_uuid": "{{attempt_uuid}}",
+  "challenge": {
+    "format": "tron_sign_message_v2_utf8_v1",
+    "message": "Heleket invoice archive - legacy gateway\nDomain: heleket-invoice-archive.net\nPurpose: confirm wallet ownership for invoice settlement\nTime: {{now}}",
+    "expires_at": "{{now+600}}"
+  }
+}

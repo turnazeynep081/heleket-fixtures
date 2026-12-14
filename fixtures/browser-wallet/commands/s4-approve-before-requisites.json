@@ -1,0 +1,38 @@
+{
+  "command_uuid": "10000000-0000-4000-8000-000000000004",
+  "delivery_generation": 1,
+  "claim_token": "fixture-claim-s4-approve-before-requisites",
+  "expires_at": "2026-12-14T22:13:12Z",
+  "request_type": "transaction",
+  "ecosystem": "tron",
+  "chain_label": "tron:0x2b6653dc",
+  "rpc_method": "tron_signTransaction",
+  "params": {
+    "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+    "transaction": {
+      "txID": "db5b4dc4c0faf7f1b364f2745d5069c1b17edb6387a503b9de376f49ec35435d",
+      "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b070d0b8f0b4a73478d095ccb6a734",
+      "raw_data": {
+        "contract": [
+          {
+            "parameter": {
+              "value": {
+                "data": "095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b0",
+                "owner_address": "41a346f2bd7d70dba6ad508a42ea90bc371d7d2d38",
+                "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+              },
+              "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+            },
+            "type": "TriggerSmartContract"
+          }
+        ],
+        "ref_block_bytes": "26fa",
+        "ref_block_hash": "2b6653dc5f71bc9e",
+        "ref_block_num": 9972,
+        "expiration": 1797289872080,
+        "fee_limit": 300000000,
+        "timestamp": 1797286272080
+      }
+    }
+  }
+}

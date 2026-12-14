@@ -1,0 +1,8 @@
+{
+  "contract_version": "browser-wallet-transport/v1",
+  "server_time": "{{now}}",
+  "idle_expires_at": "{{now+900}}",
+  "session_status": "active",
+  "poll_after_ms": 1000,
+  "command": null
+}

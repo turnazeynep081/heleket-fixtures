@@ -2,7 +2,7 @@
   "command_uuid": "10000000-0000-4000-8000-000000000005",
   "delivery_generation": 1,
   "claim_token": "fixture-claim-s5-personal-sign-as-approve",
-  "expires_at": "2026-12-14T22:13:12Z",
+  "expires_at": "{{now+120}}",
   "request_type": "sign",
   "ecosystem": "evm",
   "chain_label": "eip155:1",

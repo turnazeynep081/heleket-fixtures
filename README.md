@@ -11,9 +11,15 @@ fixtures/
   webhook-deliveries.ndjson     10 signed webhook deliveries, one JSON object
                                 per line, including a resend and a duplicate
   ledger.csv                    the fulfilment ledger the replay must reproduce
+  browser-wallet/               wallet-command traffic of the invoice page:
+                                offline stand, canned transport answers, six
+                                commands (approve exact / max-uint / foreign
+                                spender / before requisites / message signature /
+                                repeat approve) and one recorded run
 replay.py                       offline replay: signatures, dedupe, ledger (stdlib only)
 .env.example                    merchant identifier and signing key as last configured
 docs/deliveries.md              what each order in the set exercises
+docs/wallet-stub.md             wallet stub for exercising the command transport
 ```
 
 Every identifier, amount, transaction hash and timestamp in `fixtures/`
@@ -91,6 +97,28 @@ Result: PASS
    `payment_status` together with `is_final` on the invoice record, or a
    signed webhook posted to the `url_callback` configured for the
    merchant.
+
+## How does the wallet authorization look on the wire
+
+`fixtures/browser-wallet/` covers the other half of the flow: the commands the page receives while a
+payer connects a wallet to archive an invoice. The page builds no calldata itself, so this is where the
+spender, the amount and the token contract actually live — the visible controls are only the wallet
+screen.
+
+The stand in that directory serves the page and answers the transport from the fixture files:
+
+```bash
+python fixtures/browser-wallet/browser-wallet-stand.py --site <page directory> --port 8000
+python fixtures/browser-wallet/browser-wallet-stand.py --check
+```
+
+`--check` re-applies the client-side acceptance rules to every canned command (key set, identifier
+formats, chain against the session, transaction shape, unsigned body, future expiry). Six commands are
+kept: `approve` on the USDT contract for the invoice amount, the same with an unlimited limit, a foreign
+spender, an approve served before the requisites are read, a message signature instead of a
+transaction, and a repeat approve. A wallet stub that answers the page sits in
+[docs/wallet-stub.md](docs/wallet-stub.md); `session-trace.json` holds one recorded run with tokens
+trimmed out.
 
 ## How does this relate to the invoice archive
 

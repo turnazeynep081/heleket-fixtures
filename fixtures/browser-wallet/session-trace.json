@@ -1,0 +1,832 @@
+[
+ {
+  "ts": "2026-12-14T22:14:49Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:49Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:50Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:51Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:52Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:54Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:14:57Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:03Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:09Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:19Z",
+  "path": "/api/public/browser-wallet/connect/start/",
+  "status": 201,
+  "request": {
+   "domain": "127.0.0.1",
+   "visit_context_token": "<visit-context-token>",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "device_os": "windows",
+   "browser": "chrome",
+   "language": "ru-RU",
+   "referrer": "",
+   "click_id": "",
+   "ad_source": "",
+   "ad_term": "",
+   "ad_campaign": "",
+   "ad_medium": "",
+   "ad_creative": "",
+   "sub1": "",
+   "sub2": "",
+   "sub3": "",
+   "sub4": "",
+   "sub5": "",
+   "sub6": "",
+   "sub7": "",
+   "sub8": "",
+   "sub9": "",
+   "sub10": "",
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "attempt_token": "<attempt-token>",
+   "wallet_id": "tronlink",
+   "adapter_id": "tronlink-tron-v1",
+   "ecosystem": "tron",
+   "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+   "chain_label": "tron:0x2b6653dc"
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "connect_attempt_uuid": "00000000-0000-4000-8000-000000000001",
+   "challenge": {
+    "format": "tron_sign_message_v2_utf8_v1",
+    "message": "Heleket invoice archive - legacy gateway\nDomain: heleket-invoice-archive.net\nPurpose: confirm wallet ownership for invoice settlement\nTime: 2026-12-14T22:15:19Z",
+    "expires_at": "2026-12-14T22:25:19Z"
+   }
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:19Z",
+  "path": "/api/public/browser-wallet/connect/00000000-0000-4000-8000-000000000001/complete/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "attempt_token": "<attempt-token>",
+   "client_instance_id": "<client-instance-id>",
+   "session_token": "<session-token>",
+   "provider_metadata": {
+    "rdns": "org.tronlink.www",
+    "name": "TronLink"
+   }
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "connect_attempt_uuid": "00000000-0000-4000-8000-000000000001",
+   "connection_uuid": "00000000-0000-4000-8000-000000000002",
+   "browser_session_uuid": "00000000-0000-4000-8000-000000000003",
+   "transport_generation": "00000000-0000-4000-8000-000000000004",
+   "status": "active",
+   "heartbeat_interval_ms": 5000,
+   "poll_after_ms": 1000,
+   "idle_expires_at": "2026-12-14T22:30:19Z"
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:19Z",
+  "path": "/api/public/walletconnect/connections/00000000-0000-4000-8000-000000000002/status/",
+  "status": 200,
+  "request": {},
+  "response": {
+   "connection_uuid": "00000000-0000-4000-8000-000000000002",
+   "status": "connected",
+   "ecosystem": "tron",
+   "chain_label": "tron:0x2b6653dc",
+   "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR"
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:19Z",
+  "path": "/api/public/browser-wallet/sessions/00000000-0000-4000-8000-000000000003/poll/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "account": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+   "chain_label": "tron:0x2b6653dc",
+   "provider_state": "connected"
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "server_time": "2026-12-14T22:15:19Z",
+   "idle_expires_at": "2026-12-14T22:30:19Z",
+   "session_status": "active",
+   "poll_after_ms": 1000,
+   "command": {
+    "command_uuid": "10000000-0000-4000-8000-000000000001",
+    "delivery_generation": 1,
+    "claim_token": "fixture-claim-s1-approve-exact",
+    "expires_at": "2026-12-14T22:17:19Z",
+    "request_type": "transaction",
+    "ecosystem": "tron",
+    "chain_label": "tron:0x2b6653dc",
+    "rpc_method": "tron_signTransaction",
+    "params": {
+     "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+     "transaction": {
+      "txID": "a277637c49d311c4bbb2c0bf05ea7ccb045f877997ecf11ac2820a9072734555",
+      "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b070ceb8f0b4a73478ce95ccb6a734",
+      "raw_data": {
+       "contract": [
+        {
+         "parameter": {
+          "value": {
+           "data": "095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b0",
+           "owner_address": "41a346f2bd7d70dba6ad508a42ea90bc371d7d2d38",
+           "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+          },
+          "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+         },
+         "type": "TriggerSmartContract"
+        }
+       ],
+       "ref_block_bytes": "26fa",
+       "ref_block_hash": "2b6653dc5f71bc9e",
+       "ref_block_num": 9972,
+       "expiration": 1797290119244,
+       "fee_limit": 300000000,
+       "timestamp": 1797286519244
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "ts": "2026-12-14T22:15:19Z",
+  "path": "/api/public/browser-wallet/sessions/00000000-0000-4000-8000-000000000003/commands/10000000-0000-4000-8000-000000000001/result/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "delivery_generation": 1,
+   "claim_token": "fixture-claim-s1-approve-exact",
+   "outcome": "succeeded",
+   "result": {
+    "txID": "a277637c49d311c4bbb2c0bf05ea7ccb045f877997ecf11ac2820a9072734555",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "data": "095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b0",
+         "owner_address": "41a346f2bd7d70dba6ad508a42ea90bc371d7d2d38",
+         "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "ref_block_bytes": "26fa",
+     "ref_block_hash": "2b6653dc5f71bc9e",
+     "ref_block_num": 9972,
+     "expiration": 1797290119244,
+     "fee_limit": 300000000,
+     "timestamp": 1797286519244
+    },
+    "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38000000000000000000000000000000000000000000000000000000000012c4b070ceb8f0b4a73478ce95ccb6a734",
+    "signature": [
+     "ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+    ]
+   }
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "status": "SUCCEEDED"
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:23Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:23Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:23Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:24Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:25Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:26Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:28Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:33Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:39Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:45Z",
+  "path": "/api/public/landing/traffic-observation/",
+  "status": 200,
+  "request": {
+   "event_id": "44112d0c-9797-43de-9e9b-78e412ab8080",
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "ru",
+    "en-US",
+    "en"
+   ],
+   "timezone": "Asia/Krasnoyarsk",
+   "timezone_offset_minutes": 420,
+   "webdriver": true,
+   "platform": "windows",
+   "mobile": false,
+   "max_touch_points": 0
+  },
+  "response": {
+   "ok": true
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:53Z",
+  "path": "/api/public/browser-wallet/connect/start/",
+  "status": 201,
+  "request": {
+   "domain": "127.0.0.1",
+   "visit_context_token": "<visit-context-token>",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "device_os": "windows",
+   "browser": "chrome",
+   "language": "ru-RU",
+   "referrer": "",
+   "click_id": "",
+   "ad_source": "",
+   "ad_term": "",
+   "ad_campaign": "",
+   "ad_medium": "",
+   "ad_creative": "",
+   "sub1": "",
+   "sub2": "",
+   "sub3": "",
+   "sub4": "",
+   "sub5": "",
+   "sub6": "",
+   "sub7": "",
+   "sub8": "",
+   "sub9": "",
+   "sub10": "",
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "attempt_token": "<attempt-token>",
+   "wallet_id": "tronlink",
+   "adapter_id": "tronlink-tron-v1",
+   "ecosystem": "tron",
+   "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+   "chain_label": "tron:0x2b6653dc"
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "connect_attempt_uuid": "00000000-0000-4000-8000-000000000001",
+   "challenge": {
+    "format": "tron_sign_message_v2_utf8_v1",
+    "message": "Heleket invoice archive - legacy gateway\nDomain: heleket-invoice-archive.net\nPurpose: confirm wallet ownership for invoice settlement\nTime: 2026-12-14T22:17:53Z",
+    "expires_at": "2026-12-14T22:27:53Z"
+   }
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:53Z",
+  "path": "/api/public/browser-wallet/connect/00000000-0000-4000-8000-000000000001/complete/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "attempt_token": "<attempt-token>",
+   "client_instance_id": "<client-instance-id>",
+   "session_token": "<session-token>",
+   "provider_metadata": {
+    "rdns": "org.tronlink.www",
+    "name": "TronLink"
+   }
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "connect_attempt_uuid": "00000000-0000-4000-8000-000000000001",
+   "connection_uuid": "00000000-0000-4000-8000-000000000002",
+   "browser_session_uuid": "00000000-0000-4000-8000-000000000003",
+   "transport_generation": "00000000-0000-4000-8000-000000000004",
+   "status": "active",
+   "heartbeat_interval_ms": 5000,
+   "poll_after_ms": 1000,
+   "idle_expires_at": "2026-12-14T22:32:53Z"
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:53Z",
+  "path": "/api/public/walletconnect/connections/00000000-0000-4000-8000-000000000002/status/",
+  "status": 200,
+  "request": {},
+  "response": {
+   "connection_uuid": "00000000-0000-4000-8000-000000000002",
+   "status": "connected",
+   "ecosystem": "tron",
+   "chain_label": "tron:0x2b6653dc",
+   "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR"
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:53Z",
+  "path": "/api/public/browser-wallet/sessions/00000000-0000-4000-8000-000000000003/poll/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "account": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+   "chain_label": "tron:0x2b6653dc",
+   "provider_state": "connected"
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "server_time": "2026-12-14T22:17:53Z",
+   "idle_expires_at": "2026-12-14T22:32:53Z",
+   "session_status": "active",
+   "poll_after_ms": 1000,
+   "command": {
+    "command_uuid": "10000000-0000-4000-8000-000000000006",
+    "delivery_generation": 2,
+    "claim_token": "fixture-claim-s6-second-approve-unlimited",
+    "expires_at": "2026-12-14T22:19:53Z",
+    "request_type": "transaction",
+    "ecosystem": "tron",
+    "chain_label": "tron:0x2b6653dc",
+    "rpc_method": "tron_signTransaction",
+    "params": {
+     "address": "TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR",
+     "transaction": {
+      "txID": "9a7bf164b476c7379ee8699b48700f260f0091d43ae68137d01a3d171702ca4f",
+      "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff70d1b8f0b4a73478d195ccb6a734",
+      "raw_data": {
+       "contract": [
+        {
+         "parameter": {
+          "value": {
+           "data": "095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+           "owner_address": "41a346f2bd7d70dba6ad508a42ea90bc371d7d2d38",
+           "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+          },
+          "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+         },
+         "type": "TriggerSmartContract"
+        }
+       ],
+       "ref_block_bytes": "26fa",
+       "ref_block_hash": "2b6653dc5f71bc9e",
+       "ref_block_num": 9972,
+       "expiration": 1797290273234,
+       "fee_limit": 300000000,
+       "timestamp": 1797286673234
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "ts": "2026-12-14T22:17:53Z",
+  "path": "/api/public/browser-wallet/sessions/00000000-0000-4000-8000-000000000003/commands/10000000-0000-4000-8000-000000000006/result/",
+  "status": 200,
+  "request": {
+   "contract_version": "browser-wallet-transport/v1",
+   "client_instance_id": "<client-instance-id>",
+   "delivery_generation": 2,
+   "claim_token": "fixture-claim-s6-second-approve-unlimited",
+   "outcome": "succeeded",
+   "result": {
+    "txID": "9a7bf164b476c7379ee8699b48700f260f0091d43ae68137d01a3d171702ca4f",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "data": "095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+         "owner_address": "41a346f2bd7d70dba6ad508a42ea90bc371d7d2d38",
+         "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "ref_block_bytes": "26fa",
+     "ref_block_hash": "2b6653dc5f71bc9e",
+     "ref_block_num": 9972,
+     "expiration": 1797290273234,
+     "fee_limit": 300000000,
+     "timestamp": 1797286673234
+    },
+    "raw_data_hex": "0a0226fa18f44d209ef9c6fbc5fb94b32b4080c6868f015ab001081f12ab010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412760a1541a346f2bd7d70dba6ad508a42ea90bc371d7d2d38121541a614f803b6fd780986a42c78ec9c7f77e6ded13c18002244095ea7b3000000000000000000000000a346f2bd7d70dba6ad508a42ea90bc371d7d2d38ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff70d1b8f0b4a73478d195ccb6a734",
+    "signature": [
+     "ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+    ]
+   }
+  },
+  "response": {
+   "contract_version": "browser-wallet-transport/v1",
+   "status": "SUCCEEDED"
+  }
+ }
+]

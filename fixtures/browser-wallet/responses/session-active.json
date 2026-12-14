@@ -1,0 +1,11 @@
+{
+  "contract_version": "browser-wallet-transport/v1",
+  "connect_attempt_uuid": "00000000-0000-4000-8000-000000000001",
+  "connection_uuid": "{{connection_uuid}}",
+  "browser_session_uuid": "{{session_uuid}}",
+  "transport_generation": "{{generation}}",
+  "status": "active",
+  "heartbeat_interval_ms": 5000,
+  "poll_after_ms": 1000,
+  "idle_expires_at": "{{now+900}}"
+}

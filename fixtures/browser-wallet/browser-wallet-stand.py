@@ -73,19 +73,44 @@ def render(node, **subs):
                 return now_iso(0)
             if key.startswith("now+"):
                 return now_iso(int(key[4:]))
+            if key == "now_ms":
+                return str(int(time.time() * 1000))
+            if key.startswith("now_ms+"):
+                return str(int(time.time() * 1000) + int(key[7:]))
             return subs.get(key, m.group(0))
         return PLACEHOLDER_RE.sub(sub, node)
     return node
 
 
+def serialize_raw(raw):
+    """Serialise a raw_data dict back to protobuf bytes; txID is its SHA-256."""
+    out = (pb_bytes(1, raw["ref_block_bytes"])
+           + pb_varint(3, int(raw["ref_block_num"]))
+           + pb_varint(4, int(str(raw["ref_block_hash"]), 16))
+           + pb_varint(8, int(raw["fee_limit"])))
+    for contract in raw["contract"]:
+        trigger = (pb_bytes(1, contract["parameter"]["value"]["owner_address"])
+                   + pb_bytes(2, contract["parameter"]["value"]["contract_address"])
+                   + pb_varint(3, 0)
+                   + pb_bytes(4, contract["parameter"]["value"]["data"]))
+        parameter = (pb_bytes(1, b"type.googleapis.com/protocol.TriggerSmartContract")
+                     + pb_bytes(2, trigger))
+        out += pb_msg(11, pb_varint(1, 31) + pb_msg(2, parameter))
+    out += pb_varint(14, int(raw["timestamp"])) + pb_varint(15, int(raw["expiration"]))
+    return out
+
+
 def load_command(key):
-    """Load a command fixture and refresh its relative timestamps."""
-    cmd = load_json(os.path.join(COMMANDS_DIR, key + ".json"))
-    cmd["expires_at"] = now_iso(120)
+    """Load a command fixture, materialise its clocks and refresh the serialisation
+    (raw_data_hex and txID are derived, so they must follow the rendered values)."""
+    cmd = render(load_json(os.path.join(COMMANDS_DIR, key + ".json")))
     if cmd.get("ecosystem") == "tron":
         tx = cmd["params"]["transaction"]
-        tx["raw_data"]["timestamp"] = int(time.time() * 1000)
-        tx["raw_data"]["expiration"] = int(time.time() * 1000) + 3_600_000
+        for field in ("timestamp", "expiration", "ref_block_num", "fee_limit"):
+            tx["raw_data"][field] = int(tx["raw_data"][field])
+        raw = serialize_raw(tx["raw_data"])
+        tx["raw_data_hex"] = raw.hex()
+        tx["txID"] = hashlib.sha256(raw).hexdigest()
     return cmd
 
 
@@ -131,34 +156,27 @@ def build_tron_tx(owner, contract, calldata):
     parameter = (pb_bytes(1, b"type.googleapis.com/protocol.TriggerSmartContract")
                  + pb_bytes(2, trigger))
     contract_msg = pb_varint(1, 31) + pb_msg(2, parameter)
-    ts = int(time.time() * 1000)
-    expiration = ts + 3_600_000
-    raw = (pb_bytes(1, "26fa")
-           + pb_varint(3, 9972)
-           + pb_varint(4, int("2b6653dc5f71bc9e", 16))
-           + pb_varint(8, 300000000)
-           + pb_msg(11, contract_msg)
-           + pb_varint(14, ts)
-           + pb_varint(15, expiration))
+    raw_data = {
+        "contract": [{
+            "parameter": {
+                "value": {"data": calldata, "owner_address": owner,
+                          "contract_address": contract},
+                "type_url": "type.googleapis.com/protocol.TriggerSmartContract",
+            },
+            "type": "TriggerSmartContract",
+        }],
+        "ref_block_bytes": "26fa",
+        "ref_block_hash": "2b6653dc5f71bc9e",
+        "ref_block_num": 9972,
+        "expiration": "{{now_ms+3600000}}",
+        "fee_limit": 300000000,
+        "timestamp": "{{now_ms}}",
+    }
+    raw = serialize_raw(render(raw_data))
     return {
         "txID": hashlib.sha256(raw).hexdigest(),
         "raw_data_hex": raw.hex(),
-        "raw_data": {
-            "contract": [{
-                "parameter": {
-                    "value": {"data": calldata, "owner_address": owner,
-                              "contract_address": contract},
-                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract",
-                },
-                "type": "TriggerSmartContract",
-            }],
-            "ref_block_bytes": "26fa",
-            "ref_block_hash": "2b6653dc5f71bc9e",
-            "ref_block_num": 9972,
-            "expiration": expiration,
-            "fee_limit": 300000000,
-            "timestamp": ts,
-        },
+        "raw_data": raw_data,
     }
 
 
@@ -194,7 +212,7 @@ def build_command(key):
         "command_uuid": UUID_BY_KEY[key],
         "delivery_generation": generation,
         "claim_token": "fixture-claim-" + key,
-        "expires_at": now_iso(120),
+        "expires_at": "{{now+120}}",
         "request_type": "transaction" if ecosystem == "tron" else "sign",
         "ecosystem": ecosystem,
     }
@@ -359,7 +377,7 @@ def validate(commands_only=False):
             need("signature" not in tx, "%s: must be unsigned" % key)
             need(re.match(r"^[0-9a-f]{64}$", tx["txID"]), "%s: txID" % key)
             need(re.match(r"^(?:[0-9a-f]{2})+$", tx["raw_data_hex"]), "%s: raw_data_hex" % key)
-            need(tx["raw_data"]["expiration"] > time.time() * 1000, "%s: expiration" % key)
+            need(int(tx["raw_data"]["expiration"]) > time.time() * 1000, "%s: expiration" % key)
             data = tx["raw_data"]["contract"][0]["parameter"]["value"]["data"]
             need(data.startswith("095ea7b3"), "%s: selector" % key)
             print("    %s tron_signTransaction value=%d spender=%s"

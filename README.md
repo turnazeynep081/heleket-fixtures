@@ -88,6 +88,12 @@ Expected ending of a run on the exported data:
 Signatures
     10/10 deliveries carry a valid md5(base64(json) + api_key) signature
 
+Dataset checks
+    invoice window:                ok, every record opens for more than zero
+    invoice amounts:               ok, none below the minimum of the archived form
+    duplicate coverage:            ok, resend of whe-2410-0642-c3 (2 deliveries) present
+                                   concurrent duplicate present (ORD-2410-0642 spans 2 event ids)
+
 Final paid deliveries per order
     ORD-2410-0642: 3 final paid deliveries across 2 event ids, event-id-only dedupe would fulfil 2x, order-level: 1x
     ORD-2412-1930: 1 final paid delivery across 1 event id, event-id-only dedupe would fulfil 1x, order-level: 1x

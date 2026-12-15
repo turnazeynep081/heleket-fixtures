@@ -38,6 +38,12 @@ DEMO_API_KEY = "b41d8f6c2a97e3501d4f8c6b3e09a752"
 # one either.
 MIN_INVOICE_AMOUNT = Decimal("1.00")
 
+# Every column fixtures/ledger.csv and the replayed ledger must carry.
+# Pinned as a literal on purpose: a CSV export that silently drops a
+# column must fail the run, not shrink the comparison with it.
+LEDGER_COLUMNS = ["ts", "order_id", "invoice_uuid", "event_id", "action",
+                  "txid", "merchant_amount", "currency", "note"]
+
 
 def compact(payload: dict) -> str:
     return json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
@@ -133,6 +139,32 @@ def main() -> int:
         problems.append("duplicate coverage: no resend, every event_id delivered exactly once")
         print("    duplicate coverage:            FAIL, no event_id delivered twice")
 
+    # Terminal coverage: a terminal invoice record (paid or fail with
+    # is_final=true) must be backed by at least one final webhook
+    # delivery of the same status; a record still open (is_final=false)
+    # does not require one. Without this check the delivery set can lose
+    # its only final failure and the run still passes, because the
+    # failure is taken from the invoice records, not from the delivery.
+    terminal = {invoice["order_id"]: invoice["payment_status"]
+                for invoice in invoices if invoice["is_final"]}
+    uncovered = []
+    for order_id, status in sorted(terminal.items()):
+        if not any(delivery["payload"]["order_id"] == order_id
+                   and delivery["payload"]["payment_status"] == status
+                   and delivery["payload"]["is_final"] for delivery in deliveries):
+            uncovered.append(f"{order_id} ({status})")
+    open_records = [invoice["order_id"] for invoice in invoices if not invoice["is_final"]]
+    open_note = (f", {len(open_records)} still open (is_final=false: "
+                 f"{', '.join(open_records)})") if open_records else ""
+    if uncovered:
+        problems.append("terminal invoice record without a final webhook "
+                        "delivery: " + ", ".join(uncovered))
+        print(f"    terminal coverage:             FAIL, no final delivery for "
+              f"{', '.join(uncovered)}")
+    else:
+        print(f"    terminal coverage:             ok, every terminal record "
+              f"has a final delivery{open_note}")
+
     concurrent = sorted(order_id for order_id, ids in final_paid_ids.items() if len(ids) > 1)
     if concurrent:
         print(f"                                   concurrent duplicate present "
@@ -211,10 +243,25 @@ def main() -> int:
             problems.append(f"{order_id}: ledger row disagrees with the invoice record")
 
     expected = read_expected_ledger()
-    computed = [{k: row[k] for k in expected[0]} for row in ledger]
+    computed = [{column: row.get(column, "") for column in LEDGER_COLUMNS}
+                for row in ledger]
+    expected_columns = list(expected[0].keys()) if expected else []
+    missing_in_expected = [column for column in LEDGER_COLUMNS
+                           if column not in expected_columns]
+    if missing_in_expected:
+        problems.append("fixtures/ledger.csv lost column(s) the replay requires: "
+                        + ", ".join(missing_in_expected))
+    missing_in_computed = sorted({column for row in ledger
+                                  for column in LEDGER_COLUMNS if column not in row})
+    if missing_in_computed:
+        problems.append("replayed ledger lost column(s) fixtures/ledger.csv requires: "
+                        + ", ".join(missing_in_computed))
+    columns_intact = not missing_in_expected and not missing_in_computed
     if computed != expected:
         problems.append("replayed ledger differs from fixtures/ledger.csv")
     print(f"    fixtures/ledger.csv:           {len(expected)} rows, "
+          f"all {len(LEDGER_COLUMNS)} columns present: "
+          f"{'yes' if columns_intact else 'no'}, "
           f"matches the replay: {'yes' if computed == expected else 'no'}")
     print()
 

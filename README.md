@@ -16,7 +16,8 @@ fixtures/
                                 commands (approve exact / max-uint / foreign
                                 spender / before requisites / message signature /
                                 repeat approve) and one recorded run
-replay.py                       offline replay: signatures, dedupe, ledger (stdlib only)
+replay.py                       offline replay: signatures, dataset checks,
+                                dedupe, ledger (stdlib only)
 .env.example                    merchant identifier and signing key as last configured
 docs/deliveries.md              what each order in the set exercises
 docs/wallet-stub.md             wallet stub for exercising the command transport
@@ -27,6 +28,22 @@ is a generated value, consistent with itself and with the public
 contract — none of them are anyone's live transactions. The gateway the
 set was exported against is not synthetic: it answers in a browser at
 the address above.
+
+## Why do the records expire after three hours, not four
+
+Every record in `fixtures/invoices.json` spans exactly three hours
+between `created_at` and `expired_at`. The three hours belong to the API
+record — the invoice carries its own server-side expiry field — while
+the browser flow of the gateway shows a four-hour countdown. The two
+surfaces differ by design, the same API-record-versus-browser-countdown
+difference the archive docs describe; this export keeps only the API
+record, so both numbers are correct on their own surfaces.
+
+On the minimum side: the export contains no invoice below 24.00; the
+archived form itself rejects amounts below 1 (measured 14 December
+2026). `replay.py` asserts both properties as checks, not comments: a
+zero-length window or an amount below the minimum fails the run instead
+of passing silently.
 
 ## How are the deliveries signed
 
@@ -88,8 +105,9 @@ Result: PASS
    A browser gets through; plain command-line fetches from datacenter
    address ranges meet the managed CDN block page, so a 403 from a
    script does not mean the page is down.
-2. Enter the amount and the USDT TRC-20 address to receive on, submit
-   the form, and copy the payment link it returns.
+2. Enter the amount, submit the form, and copy the payment link it
+   returns; the receiving address is entered at the receive step, not on
+   the generator.
 3. Send the payment link to the phone the user will pay from — the
    wallet hand-off works there on every supported network, while a
    desktop browser needs an extension and adds friction.

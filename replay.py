@@ -21,6 +21,9 @@ import csv
 import hashlib
 import json
 import sys
+from collections import Counter
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +32,11 @@ FIXTURES = ROOT / "fixtures"
 # Signing key of the exported dataset. It is published with the set
 # on purpose and is not a production secret.
 DEMO_API_KEY = "b41d8f6c2a97e3501d4f8c6b3e09a752"
+
+# Minimum the archived invoice form itself accepts: an amount below it
+# is rejected before an invoice exists, so the records must never carry
+# one either.
+MIN_INVOICE_AMOUNT = Decimal("1.00")
 
 
 def compact(payload: dict) -> str:
@@ -60,10 +68,25 @@ def read_expected_ledger() -> list[dict]:
         return list(csv.DictReader(fh))
 
 
+def parse_ts(value: str) -> datetime:
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+
+
+def collect_final_paid(deliveries: list[dict]) -> dict[str, set]:
+    """Map every paid order to the event ids its final paid deliveries use."""
+    final_paid_ids: dict[str, set] = {}
+    for delivery in deliveries:
+        event = delivery["payload"]
+        if event["payment_status"] == "paid" and event["is_final"]:
+            final_paid_ids.setdefault(event["order_id"], set()).add(event["event_id"])
+    return final_paid_ids
+
+
 def main() -> int:
     invoices = read_invoices()
     deliveries = read_deliveries()
     problems: list[str] = []
+    final_paid_ids = collect_final_paid(deliveries)
 
     print(f"Delivery set: {len(invoices)} invoices, {len(deliveries)} webhook deliveries")
     print()
@@ -79,19 +102,56 @@ def main() -> int:
           f"md5(base64(json) + api_key) signature")
     print()
 
+    # Structural asserts: the properties the README documents about this
+    # export must hold, and a run over a set that lost one of them has to
+    # fail, not pass silently.
+    print("Dataset checks")
+    short_windows = [invoice["order_id"] for invoice in invoices
+                     if parse_ts(invoice["expired_at"]) <= parse_ts(invoice["created_at"])]
+    if short_windows:
+        problems.append("zero-length invoice window in " + ", ".join(short_windows))
+        print(f"    invoice window:                FAIL, zero-length in "
+              f"{', '.join(short_windows)}")
+    else:
+        print("    invoice window:                ok, every record opens for more than zero")
+
+    undersized = [invoice["order_id"] for invoice in invoices
+                  if Decimal(invoice["amount"]) < MIN_INVOICE_AMOUNT]
+    if undersized:
+        problems.append("invoice below the form minimum in " + ", ".join(undersized))
+        print(f"    invoice amounts:               FAIL, below the minimum in "
+              f"{', '.join(undersized)}")
+    else:
+        print("    invoice amounts:               ok, none below the minimum of the archived form")
+
+    event_counts = Counter(delivery["event_id"] for delivery in deliveries)
+    resends = sorted(event_id for event_id, count in event_counts.items() if count > 1)
+    if resends:
+        print(f"    duplicate coverage:            ok, resend of {resends[0]} "
+              f"({event_counts[resends[0]]} deliveries) present")
+    else:
+        problems.append("duplicate coverage: no resend, every event_id delivered exactly once")
+        print("    duplicate coverage:            FAIL, no event_id delivered twice")
+
+    concurrent = sorted(order_id for order_id, ids in final_paid_ids.items() if len(ids) > 1)
+    if concurrent:
+        print(f"                                   concurrent duplicate present "
+              f"({', '.join(concurrent)} spans {len(final_paid_ids[concurrent[0]])} event ids)")
+    else:
+        problems.append("duplicate coverage: no concurrent duplicate, every paid order "
+                        "sits on a single event_id")
+        print("                                   concurrent duplicate absent")
+    print()
+
     print("Replay")
     seen: set[str] = set()
     fulfilled: dict[str, dict] = {}
     ledger: list[dict] = []
-    final_paid_ids: dict[str, set] = {}
 
     for delivery in deliveries:
         event = delivery["payload"]
         order_id = event["order_id"]
         state = f"{event['payment_status']}/is_final={str(event['is_final']).lower()}"
-
-        if event["payment_status"] == "paid" and event["is_final"]:
-            final_paid_ids.setdefault(order_id, set()).add(event["event_id"])
 
         if event["event_id"] in seen:
             print(f"    {order_id:<15} {state:<22} {event['event_id']}  skip: resend of a delivered event_id")
@@ -112,6 +172,8 @@ def main() -> int:
                     "note": "delivered by webhook",
                 })
                 print(f"    {order_id:<15} {state:<22} {event['event_id']}  fulfilled")
+            elif event["payment_status"] == "fail" and event["is_final"]:
+                print(f"    {order_id:<15} {state:<22} {event['event_id']}  recorded final failure")
             else:
                 print(f"    {order_id:<15} {state:<22} {event['event_id']}  recorded, not final")
         seen.add(event["event_id"])

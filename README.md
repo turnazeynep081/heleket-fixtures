@@ -43,7 +43,18 @@ On the minimum side: the export contains no invoice below 24.00; the
 archived form itself rejects amounts below 1 (measured 14 December
 2026). `replay.py` asserts both properties as checks, not comments: a
 zero-length window or an amount below the minimum fails the run instead
-of passing silently.
+of passing silently. Two further dataset checks close the same gap on
+the delivery and ledger side. Terminal coverage requires every terminal
+invoice record (`paid` or `fail` with `is_final: true`) to keep at least
+one final webhook delivery of the same status — the failure of an order
+is taken from the invoice records, so a set that lost its only final
+failure delivery would otherwise still pass; records still open
+(`is_final: false`, here `ORD-2502-0813`) do not require one. The
+ledger comparison pins all nine columns of `fixtures/ledger.csv`
+(`ts`, `order_id`, `invoice_uuid`, `event_id`, `action`, `txid`,
+`merchant_amount`, `currency`, `note`) on both sides, so a CSV export
+that silently drops a column fails the run instead of shrinking the
+comparison to the surviving columns.
 
 ## How are the deliveries signed
 
@@ -92,6 +103,7 @@ Dataset checks
     invoice window:                ok, every record opens for more than zero
     invoice amounts:               ok, none below the minimum of the archived form
     duplicate coverage:            ok, resend of whe-2410-0642-c3 (2 deliveries) present
+    terminal coverage:             ok, every terminal record has a final delivery, 1 still open (is_final=false: ORD-2502-0813)
                                    concurrent duplicate present (ORD-2410-0642 spans 2 event ids)
 
 Final paid deliveries per order
@@ -99,7 +111,7 @@ Final paid deliveries per order
     ORD-2412-1930: 1 final paid delivery across 1 event id, event-id-only dedupe would fulfil 1x, order-level: 1x
 
 Comparison with the invoice records
-    fixtures/ledger.csv:           2 rows, matches the replay: yes
+    fixtures/ledger.csv:           2 rows, all 9 columns present: yes, matches the replay: yes
 
 Result: PASS
 ```

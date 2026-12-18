@@ -26,7 +26,7 @@ python browser-wallet-stand.py --commands s2-approve-max-uint --heartbeats 0
 
 Open `http://127.0.0.1:8000/?<amount-token>` in a browser with the wallet stub from
 [`../../docs/wallet-stub.md`](../../docs/wallet-stub.md),
-or click through the address step and press Connect. The stand keeps its own session identifiers, so the
+or click through the address step and press **Continue**, then pick a network and the wallet. The stand keeps its own session identifiers, so the
 page behaves as if a backend were present; `capture-log.ndjson` accumulates every exchange.
 
 `--check` re-applies the page's own acceptance rules to every canned command: exact key set, identifier

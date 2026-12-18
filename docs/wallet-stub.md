@@ -2,11 +2,11 @@
 
 The stand answers the server side. A run also needs a wallet on the page side; without one the page
 picks the QR path and never reaches the transport. Open the console of the page served by the stand and
-paste one of the stubs below **before** pressing Connect. Both are passive: they answer account and
+paste one of the stubs below **before** pressing **Continue**. Both are passive: they answer account and
 chain requests, sign whatever the page sends back, and touch nothing else.
 
 The stub is announced through the provider event the page listens for, and the wallet card appears in
-the picker as `DETECTED`. Choose TRON, then the card.
+the picker as `DETECTED`. Pick TRON under **Choose a network**, then the card under **Choose a wallet**.
 
 ```js
 // TRON stub

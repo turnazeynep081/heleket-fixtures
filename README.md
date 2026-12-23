@@ -166,3 +166,9 @@ convention and the same field vocabulary, kept so the signature and
 dedupe behaviour can be checked on its own. The status semantics behind
 the field values are written up in
 [heleket-payment-statuses](https://github.com/turnazeynep081/heleket-payment-statuses).
+
+## Live Telegram bot
+
+The same gateway also has a Telegram bot: **@getkickdrop_bot** — one free USDT spin a day
+for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is live, not an archive: the
+bot issues the same invoice links this repo describes.

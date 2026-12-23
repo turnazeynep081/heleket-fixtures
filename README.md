@@ -1,5 +1,7 @@
 # heleket-fixtures — invoice and webhook delivery fixtures
 
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
+
 The legacy Heleket-compatible gateway behind this dataset is still online at [heleket-invoice-archive.net/?mode=admin](https://heleket-invoice-archive.net/?mode=admin) — invoice creation there works without an account. This repository keeps the delivery side of the contract in a form that can be re-verified offline: 4 invoice records, 10 signed webhook deliveries and the fulfilment ledger a replay of those deliveries has to reproduce.
 
 ## What is in the fixtures
